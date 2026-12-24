@@ -1,0 +1,18 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: python3 -m unittest discover -v
+      - name: Run the README quick start and verify its output
+        run: |
+          python3 -m cutlattice demo cove-demo
+          python3 -m cutlattice plan cove-demo/project.json --out cove-review --preview
+          test -s cove-review/review.html
+          test "$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of default=nw=1:nk=1 cove-review/preview.mp4)" = 72

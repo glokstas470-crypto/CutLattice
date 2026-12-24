@@ -1,0 +1,5 @@
+# Why this and not a stitcher?
+
+[SeeDance2Stitcher](https://github.com/TomClive/SeeDance2Stitcher) detects overlaps and brightness shifts across a pair. [video_join](https://github.com/vasiliypavlov/video_join) repairs actual joins. [Circle Take](https://github.com/wassermanproductions/circle-take) organizes dailies and inspects attributes like flicker. [Video Utilities](https://github.com/outrightmental/video-utilities) can sort clips by matching ends. [This open issue](https://github.com/kijai/ComfyUI-HunyuanVideoWrapper/issues/476) and [this author's experience](https://www.reddit.com/r/comfyui/comments/1os0jz4/) provide examples of actual continuity difficulties.
+
+CutLattice offers a different narrow operation: keep a human's shot order, **choose complete declared takes under an exact frame budget**, apply human timing windows and intentional cuts, explain infeasibility and show the actual images inspected. It does not automatically repair clips, assess identity or guarantee better filmmaking. The existence of similar tools establishes a real workflow, not market size or demand for this specific implementation.

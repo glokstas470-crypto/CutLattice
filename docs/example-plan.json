@@ -1,0 +1,93 @@
+{
+  "target_frames": 72,
+  "frames": 72,
+  "exact": true,
+  "delta_frames": 0,
+  "cost": 7,
+  "nearest_below": 66,
+  "nearest_above": 78,
+  "edge_costs": [
+    1,
+    1
+  ],
+  "schema": 1,
+  "title": "Night crossing",
+  "fps": "24",
+  "semantics": "frame-count / end-exclusive / prescribed shot order",
+  "alternatives": {
+    "66": [
+      "01 Cove/dawn",
+      "02 Crossing/glide",
+      "03 Beacon/short"
+    ],
+    "78": [
+      "01 Cove/long",
+      "02 Crossing/glide",
+      "03 Beacon/landfall"
+    ]
+  },
+  "excluded_takes": [],
+  "selection": [
+    {
+      "shot": "01 Cove",
+      "take": "dawn",
+      "source_in": 0,
+      "source_out": 24,
+      "timeline_in": 0,
+      "timeline_out": 24,
+      "source_frame_count": 24,
+      "pinned": false,
+      "penalty": 0,
+      "reference_costs": {},
+      "end_window": null
+    },
+    {
+      "shot": "02 Crossing",
+      "take": "glide",
+      "source_in": 0,
+      "source_out": 24,
+      "timeline_in": 24,
+      "timeline_out": 48,
+      "source_frame_count": 24,
+      "pinned": false,
+      "penalty": 0,
+      "reference_costs": {},
+      "end_window": null
+    },
+    {
+      "shot": "03 Beacon",
+      "take": "landfall",
+      "source_in": 0,
+      "source_out": 24,
+      "timeline_in": 48,
+      "timeline_out": 72,
+      "source_frame_count": 24,
+      "pinned": false,
+      "penalty": 0,
+      "reference_costs": {
+        "tail_ref": 5
+      },
+      "end_window": null
+    }
+  ],
+  "seams": [
+    {
+      "left": "01 Cove/dawn",
+      "right": "02 Crossing/glide",
+      "kind": "match",
+      "overlap_frames": 0,
+      "timeline_frame": 24,
+      "rgb_delta_per_mille": 1,
+      "scored_cost": 1
+    },
+    {
+      "left": "02 Crossing/glide",
+      "right": "03 Beacon/landfall",
+      "kind": "match",
+      "overlap_frames": 0,
+      "timeline_frame": 48,
+      "rgb_delta_per_mille": 1,
+      "scored_cost": 1
+    }
+  ]
+}

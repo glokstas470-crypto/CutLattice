@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cutlattice"
+version = "0.1.1"
+description = "Offline take selection with an exact frame budget"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+authors = [{name = "CutLattice contributors"}]
+[project.scripts]
+cutlattice = "cutlattice.__main__:cli"
+[tool.setuptools]
+packages = ["cutlattice"]

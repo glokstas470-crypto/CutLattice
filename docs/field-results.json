@@ -1,0 +1,57 @@
+[
+  {
+    "sample": "FourPeople_1280x720_60.webm",
+    "scenario": "continuity",
+    "source_sha256": "1e4a5df7e67ae985370321cc2c91b8595f7e3433ad8ee1e84da7a26ff5254deb",
+    "status": "pass",
+    "chosen": "unchanged",
+    "target": 96,
+    "planned": 96,
+    "decoded_proxy": 96,
+    "seam_delta_per_mille": 7
+  },
+  {
+    "sample": "Johnny_1280x720_60.webm",
+    "scenario": "trim+dissolve",
+    "source_sha256": "58e58fb9d7f980b241123b04146058b12f386f59a6a56db6f293199824772ace",
+    "status": "pass",
+    "chosen": "unchanged",
+    "target": 87,
+    "planned": 87,
+    "decoded_proxy": 87,
+    "seam_delta_per_mille": 4
+  },
+  {
+    "sample": "KristenAndSara_1280x720_60.webm",
+    "scenario": "intentional-cut",
+    "source_sha256": "7d32a6d6864804b986832272ed570a2e4b43552d5958fc1f614d1e7e0fbd2436",
+    "status": "pass",
+    "chosen": "negative",
+    "target": 96,
+    "planned": 96,
+    "decoded_proxy": 96,
+    "seam_delta_per_mille": 292
+  },
+  {
+    "sample": "vidyo1_720p_60fps.webm",
+    "scenario": "impossible-target",
+    "source_sha256": "a090e17dd2c781f16604b2a56989482db05249dd1ac92d36ec0050ea516e36c3",
+    "status": "pass",
+    "chosen": "unchanged",
+    "target": 100,
+    "planned": 96,
+    "decoded_proxy": null,
+    "seam_delta_per_mille": 5
+  },
+  {
+    "sample": "vidyo3_720p_60fps.webm",
+    "scenario": "director-pin",
+    "source_sha256": "3257e93c21e91abc7b6a5b58e59d89d9fccfa14d98dd15dfb4a1dd07b7e3c70e",
+    "status": "pass",
+    "chosen": "negative",
+    "target": 96,
+    "planned": 96,
+    "decoded_proxy": 96,
+    "seam_delta_per_mille": 129
+  }
+]
