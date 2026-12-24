@@ -178,7 +178,7 @@ def prepare(src, d, case):
     )
 
 
-def exercise(src, d, case):
+def exercise(src, d, case, check_otio=False):
     name, expected_sha, scenario, target, planned, take = case
     originals = {
         n: sha(d / n)
@@ -188,6 +188,8 @@ def exercise(src, d, case):
     dest = d / "review"
     base = [sys.executable, "-m", "cutlattice", "plan", d / "project.json"]
     cmd = base + ["--out", dest]
+    if check_otio and exact:
+        cmd.append("--otio")
     if scenario == "director-pin":
         cmd += ["--pin", "B=negative"]
     run(cmd + (["--preview"] if exact else []), expected=0 if exact else 2)
@@ -236,6 +238,55 @@ def exercise(src, d, case):
         reject_dir = d / "near-preview-refused"
         run(base + ["--out", reject_dir, "--preview"], expected=1)
         need(not (reject_dir / "preview.mp4").exists(), f"{name}: near fit rendered")
+    exported = None
+    if check_otio:
+        if exact:
+            import opentimelineio as otio
+            from urllib.parse import unquote
+
+            edit = otio.adapters.read_from_file(str(dest / "timeline.otio"))
+            exported = int(edit.duration().value)
+            need(
+                edit.duration().value == planned and len(edit.tracks) == 1,
+                f"{name}: incorrect editable duration",
+            )
+            track = edit.tracks[0]
+            clips = list(track.find_clips())
+            need(
+                track.kind == "Video" and len(clips) == 2,
+                f"{name}: incorrect track/clip count",
+            )
+            for clip, row in zip(clips, (a, b)):
+                need(
+                    (dest / unquote(clip.media_reference.target_url)).resolve()
+                    == (d / (row["take"] + ".mp4")).resolve(),
+                    f"{name}: wrong source reference",
+                )
+                need(
+                    (
+                        clip.visible_range().start_time.value,
+                        clip.visible_range().end_time_exclusive().value,
+                    )
+                    == (row["source_in"], row["source_out"]),
+                    f"{name}: wrong visible source range",
+                )
+            if scenario == "trim+dissolve":
+                transition = track[1]
+                need(
+                    isinstance(transition, otio.schema.Transition)
+                    and (
+                        transition.range_in_parent().start_time.value,
+                        transition.range_in_parent().duration.value,
+                    )
+                    == (39, 6),
+                    f"{name}: incorrect transition",
+                )
+            else:
+                need(len(track) == 2, f"{name}: spurious transition")
+        else:
+            refused = d / "near-edit-refused"
+            run(base + ["--out", refused, "--otio"], expected=1)
+            need(not refused.exists(), f"{name}: partial near-fit edit was left")
     html = (dest / "review.html").read_text(encoding="utf-8")
     need(str(d) not in html and str(src) not in html, f"{name}: local path exposed")
     need(
@@ -252,6 +303,7 @@ def exercise(src, d, case):
         planned=planned,
         decoded_proxy=decoded,
         seam_delta_per_mille=rgb,
+        **({"editable_frames": exported} if check_otio else {}),
     )
 
 
@@ -266,6 +318,11 @@ def main():
         metavar="NEW_FOLDER",
         help="only create 15 small derived fixtures and 5 manifests",
     )
+    p.add_argument(
+        "--otio",
+        action="store_true",
+        help="also round-trip exact picture edits through the official OTIO reader",
+    )
     args = p.parse_args()
     collection = args.media.resolve()
     with tempfile.TemporaryDirectory(prefix="cutlattice-camera-") as tmp:
@@ -279,7 +336,7 @@ def main():
             d = base / str(i + 1)
             prepare(src, d, case)
             if not args.prepare_only:
-                rows.append(exercise(src, d, case))
+                rows.append(exercise(src, d, case, args.otio))
             print(
                 f"{case[0]}: {'prepared' if args.prepare_only else 'passed'}",
                 file=sys.stderr,

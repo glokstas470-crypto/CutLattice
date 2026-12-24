@@ -19,12 +19,13 @@ def gui():
             "GTK/Tk display unavailable; use the CLI or a graphical desktop with Tk"
         ) from e
     root.title("CutLattice")
-    root.geometry("600x270")
+    root.geometry("640x325")
     panel = ttk.Frame(root, padding=16)
     panel.pack(fill="both", expand=True)
     path = tk.StringVar()
     out = tk.StringVar()
     render = tk.BooleanVar()
+    timeline = tk.BooleanVar()
     status = tk.StringVar(value="Choose a project.json; results stay on this computer.")
     q = Queue()
 
@@ -38,13 +39,16 @@ def gui():
         m = Path(path.get())
         dest = Path(out.get())
         flag = render.get()
+        export = timeline.get()
         go_btn.configure(state="disabled")
         status.set("Inspecting local files…")
 
         def worker():
             try:
                 a = analyze(m)
-                deliver(a, dest, flag)
+                deliver(
+                    a, dest, flag, otio_project=m.resolve().parent if export else None
+                )
                 q.put((a[0], dest))
             except Exception as e:
                 q.put((None, str(e)))
@@ -80,6 +84,11 @@ def gui():
     ttk.Entry(panel, textvariable=out).pack(fill="x")
     ttk.Checkbutton(
         panel, text="Render silent proxy (exact fits only)", variable=render
+    ).pack(anchor="w")
+    ttk.Checkbutton(
+        panel,
+        text="Export editable OTIO (exact picture edit; requires timeline extra)",
+        variable=timeline,
     ).pack(anchor="w")
     go_btn = ttk.Button(panel, text="Plan and review", command=go)
     go_btn.pack(anchor="w")

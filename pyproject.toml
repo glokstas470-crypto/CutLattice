@@ -11,6 +11,9 @@ requires-python = ">=3.10"
 license = "MIT"
 dependencies = []
 authors = [{name = "CutLattice contributors"}]
+[project.optional-dependencies]
+timeline = ["opentimelineio>=0.18,<0.19"]
+
 [project.scripts]
 cutlattice = "cutlattice.__main__:cli"
 [tool.setuptools]

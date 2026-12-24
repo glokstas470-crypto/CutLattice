@@ -26,3 +26,7 @@ Each test makes two 48-frame copies from consecutive two-second windows of a 720
 | vidyo3 | Explicitly pin the otherwise disfavored negative | 96 | Negative take; pin beats color continuity |
 
 The test also verifies each half-open timeline interval, parseable receipt, video-only exact proxies, the near-fit exit code and absence of temporary paths in the HTML review. Camera footage, derived test clips and their pixels are **not distributed** with the project. A pass means these five controlled scenarios behaved as specified; it is not a general perceptual benchmark or creator usability study.
+
+### Editable-timeline check (optional)
+
+After installing `python -m pip install ".[timeline]"`, pass `--otio` to the same field command. Four exact plans must yield four independently readable, video-only OTIO timelines as well as the decoded proxies; the impossible target must reject explicit OTIO export without leaving an output folder. The reader checks every selected source link, every visible source range including transition handles, and the six-frame dissolve at timeline frame 39 for Johnny. The hashes and frames observed on these same five source recordings are in [the editable-timeline run](field-otio-results.json). No camera frames are in that file. Editor-specific import, relinking, color rendition and dissolve curves are not verified by parsing OTIO.

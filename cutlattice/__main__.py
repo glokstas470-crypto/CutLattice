@@ -52,6 +52,11 @@ def cli(argv=None):
     q.add_argument("manifest", type=Path)
     q.add_argument("--out", required=True, type=Path)
     q.add_argument("--preview", action="store_true")
+    q.add_argument(
+        "--otio",
+        action="store_true",
+        help="export an editable, exact picture timeline; --out must be inside the project",
+    )
     q.add_argument("--pin", action="append", default=[], metavar="SHOT=TAKE")
     q = sub.add_parser("init")
     q.add_argument("folder", type=Path)
@@ -84,7 +89,12 @@ def cli(argv=None):
                 raise Invalid("Duplicate pin")
             pins[s] = t
         data = analyze(a.manifest, pins)
-        deliver(data, a.out, a.preview)
+        deliver(
+            data,
+            a.out,
+            a.preview,
+            otio_project=a.manifest.resolve().parent if a.otio else None,
+        )
         r = data[0]
         print(
             f"{'EXACT' if r['exact'] else 'NEAREST'}: {r['frames']}/{r['target_frames']} frames at {r['fps']} fps"
@@ -94,6 +104,8 @@ def cli(argv=None):
                 f"  {s['shot']}: {s['take']}, [{s['timeline_in']}, {s['timeline_out']})"
             )
         print(a.out / "review.html")
+        if a.otio:
+            print(a.out / "timeline.otio")
         return 0 if r["exact"] else 2
     except (ValueError, OSError, ZeroDivisionError, ImportError) as e:
         print("CutLattice:", e, file=sys.stderr)

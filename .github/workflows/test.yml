@@ -16,3 +16,8 @@ jobs:
           python3 -m cutlattice plan cove-demo/project.json --out cove-review --preview
           test -s cove-review/review.html
           test "$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of default=nw=1:nk=1 cove-review/preview.mp4)" = 72
+      - name: Verify optional editable timelines with the official OTIO reader
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cutlattice-otio"
+          "$RUNNER_TEMP/cutlattice-otio/bin/python" -m pip install ".[timeline]" "opentimelineio==0.18.1"
+          "$RUNNER_TEMP/cutlattice-otio/bin/python" -m unittest tests.test_timeline -v

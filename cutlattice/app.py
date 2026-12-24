@@ -363,7 +363,7 @@ def preview(a, dest):
         raise Invalid("Rendered proxy frame count did not match plan")
 
 
-def deliver(a, out, render=False):
+def deliver(a, out, render=False, *, otio_project=None):
     dest = Path(out)
     try:
         dest.mkdir(exist_ok=False)
@@ -373,6 +373,11 @@ def deliver(a, out, render=False):
         ) from e
     made = []
     try:
+        if otio_project is not None:
+            from .timeline import write_timeline
+
+            made.append(dest / "timeline.otio")
+            write_timeline(a, made[-1], otio_project)
         if render:
             made.append(dest / "preview.mp4")
             preview(a, made[-1])
